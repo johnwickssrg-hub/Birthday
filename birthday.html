@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Pacifico', cursive, sans-serif;
+            background-color: #fce4f1; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 700px;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden; /* Important for the confetti effect! */
+        }
+
+        .card-container {
+            background: #ffffff;
+            border-radius: 250px;
+            box-shadow: 100 80px 130px rgba(71, 255, 74, 0.3);
+            padding: 40px;
+            max-width: 720px;
+            width: 100%;
+            text-align: center;
+            border: 60px solid #47d4ff; 
+            z-index: 10; /* Ensures the card is above the confetti */
+            position: relative; 
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            color: #ff47ac; 
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite; 
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        
+        
+
+        p {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Use a readable font for main text */
+            font-size: 1.2em;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .audio-section {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #fff0f5;
+            border-radius: 10px;
+        }
+        
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            color: #888;
+        }
+
+        /* --------------------------------- */
+        /* 🎉 CONFETTI ANIMATION STYLES */
+        /* --------------------------------- */
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: transparent;
+            opacity: 0;
+            top: -10px; /* Start above the viewport */
+            pointer-events: none; /* Ignore clicks */
+            border-radius: 2px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Define Confetti Colors */
+        .c-red { background-color: #ff47d4; }
+        .c-yellow { background-color: #ffd700; }
+        .c-blue { background-color: #4a90e2; }
+        .c-green { background-color: #7ed321; }
+
+        /* Keyframes for Falling and Rotating */
+        @keyframes fall {
+            0% { 
+                transform: translateY(0) rotateZ(0deg); 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotateZ(1080deg); /* Fall to bottom of viewport */
+                opacity: 0.2;
+            }
+        }
+
+        /* Create 50 Confetti Pieces and apply a staggered animation */
+        /* We use the nth-child selector to automatically place and delay them */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 5; /* Below the card */
+        }
+        
+        .confetti-piece:nth-child(even) {
+            width: 12px; height: 6px; border-radius: 50%;
+        }
+
+        .confetti-piece:nth-child(3n) {
+            animation: fall 10s linear infinite;
+        }
+        .confetti-piece:nth-child(5n) {
+            animation: fall 8s linear infinite;
+        }
+        .confetti-piece:nth-child(7n) {
+            animation: fall 12s linear infinite;
+        }
+
+        /* Staggered Start Times and Positions (Example for 10 pieces) */
+        .confetti-piece:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .confetti-piece:nth-child(2) { left: 20%; animation-delay: 0.3s; }
+        .confetti-piece:nth-child(3) { left: 30%; animation-delay: 0.5s; }
+        .confetti-piece:nth-child(4) { left: 40%; animation-delay: 0.8s; }
+        .confetti-piece:nth-child(5) { left: 50%; animation-delay: 1s; }
+        .confetti-piece:nth-child(6) { left: 60%; animation-delay: 1.3s; }
+        .confetti-piece:nth-child(7) { left: 70%; animation-delay: 1.6s; }
+        .confetti-piece:nth-child(8) { left: 80%; animation-delay: 2s; }
+        .confetti-piece:nth-child(9) { left: 90%; animation-delay: 2.3s; }
+        .confetti-piece:nth-child(10) { left: 5%; animation-delay: 3s; }
+        /* Add more of these for a thicker effect */
+        .confetti-piece:nth-child(11) { left: 15%; animation-delay: 0s; }
+        .confetti-piece:nth-child(12) { left: 25%; animation-delay: 1.5s; }
+        .confetti-piece:nth-child(13) { left: 35%; animation-delay: 0.5s; }
+        .confetti-piece:nth-child(14) { left: 45%; animation-delay: 2.8s; }
+        .confetti-piece:nth-child(15) { left: 55%; animation-delay: 1s; }
+        .confetti-piece:nth-child(16) { left: 65%; animation-delay: 3s; }
+        .confetti-piece:nth-child(17) { left: 75%; animation-delay: 2s; }
+        .confetti-piece:nth-child(18) { left: 85%; animation-delay: 4.2s; }
+        .confetti-piece:nth-child(19) { left: 95%; animation-delay: 0.8s; }
+        .confetti-piece:nth-child(20) { left: 8%; animation-delay: 3.5s; }
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="confetti-container">
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+        <div class="confetti-piece c-red"></div>
+        <div class="confetti-piece c-yellow"></div>
+        <div class="confetti-piece c-blue"></div>
+        <div class="confetti-piece c-green"></div>
+       
+
+        </div>
+
+
+    <div class="card-container">
+        
+        <h1>Happy Birthday </h1>
+        
+        <p>
+             HAPPY BIRTHDAY BESTIE ❤️. I hope your day is as bright and wonderful as you are.
+        </p>
+
+        <div class="audio-section">
+            <p style="font-size: 1.1em; font-weight: bold; color: #ff6347;">
+                Listen to a special message from me! This is for you ✨
+            </p>
+            <audio controls>
+                <source src="C:\Users\chand\Downloads\birthday (online-audio-converter.com).mp3" type="audio/mpeg">
+                
+            </audio>
+        </div>
+
+        <div class="signature">
+            Happy Birthday HARSHI
+             Cheers to 18🥂 <br>
+        </div>
+
+    </div>
+
+</body>
+</html>
